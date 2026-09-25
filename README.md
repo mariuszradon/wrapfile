@@ -31,6 +31,9 @@ from wrapfile import TextFileWriter
 def say_hello(filepath_or_buffer=None):
     """Just say 'Hello, world!'
 
+    The result is saved to text file or returned as str
+    (if no file is provided).
+
     Parameters:
     -----------
     filepath_or_buffer : str, path or file-like object, optional
@@ -62,18 +65,18 @@ with open('myfile.txt', 'w') as f:
 from wrapfile import TextFileReader
 import sys
 def read_from(filepath_or_buffer=sys.stdin):
-    """Read from the file or standard input
+    """Read from a text file or standard input
 
     Parameters:
     -----------
     filepath_or_buffer : str, path or file-like object, optional
-         A file to read the input from.
+         A text file to read the input from.
          The default is to read from the standard input (sys.stdin).
 
     Returns:
     --------
     str : 
-        The file contents.
+        Contents of the file.
     """
     with TextFileReader(filepath_or_buffer) as f:
         result = f.read()
