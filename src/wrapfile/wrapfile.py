@@ -5,7 +5,7 @@ from .error import WrapFileValueError
 class FileWrapper:
     """File wrapper
     """
-    def __init__(self, filepath_or_buffer, /, mode='w'):
+    def __init__(self, filepath_or_buffer, /, mode='w', **kwargs):
         """Construct file wrapper based on filepath or buffer
 
         Parameters:
@@ -47,15 +47,17 @@ class FileWrapper:
             if ext == '.gz':
                 import gzip
                 self.actual_file = gzip.open(
-                    filepath_or_buffer, mode
+                    filepath_or_buffer, mode, **kwargs
                 )
             elif ext == '.bz2':
                 import bz2
                 self.actual_file = bz2.open(
-                    filepath_or_buffer, mode
+                    filepath_or_buffer, mode, **kwargs
                 )
             else:
-                self.actual_file = open(filepath_or_buffer, mode)
+                self.actual_file = open(
+                    filepath_or_buffer, mode, **kwargs
+                )
             self.should_close = True
 
     def __repr__(self):
@@ -87,12 +89,12 @@ class FileWrapper:
         return getattr(self.actual_file, name)
 
 class TextFileReader(FileWrapper):
-    def __init__(self, filepath_or_buffer, /):
-        super().__init__(filepath_or_buffer, 'rt')
+    def __init__(self, filepath_or_buffer, /, **kwargs):
+        super().__init__(filepath_or_buffer, 'rt', **kwargs)
 
 class TextFileWriter(FileWrapper):
-    def __init__(self, filepath_or_buffer, /):
-        super().__init__(filepath_or_buffer, 'wt')
+    def __init__(self, filepath_or_buffer, /, **kwargs):
+        super().__init__(filepath_or_buffer, 'wt', **kwargs)
 
     def getvalue(self):
         """Contents written to the in-memory buffer or None
@@ -109,11 +111,11 @@ class TextFileWriter(FileWrapper):
         else:
             return None
 
-def wrapfile(filepath_or_buffer, /, mode):
+def wrapfile(filepath_or_buffer, /, mode, **kwargs):
     if mode in ['r', 'rt']:
-        return TextFileReader(filepath_or_buffer)
+        return TextFileReader(filepath_or_buffer, **kwargs)
     elif mode in ['w', 'rw']:
-        return TextFileWriter(filepath_or_buffer)
+        return TextFileWriter(filepath_or_buffer, **kwargs)
     else:
-        return FileWrapper(filepath_or_buffer, mode)
+        return FileWrapper(filepath_or_buffer, mode, **kwargs)
 
