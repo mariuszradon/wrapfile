@@ -25,6 +25,9 @@ object. The close() method of the wrapper closes the actual file only
 when it was opened when constructing the wrapper (based on the
 provided file path) or if the in-memory buffer was created.
 
+Additional kwargs can be provided. These are passed to open() where
+necesary. This is useful to specify the encoding, for example.
+
 ## Example
 ```python
 from wrapfile import TextFileWriter
