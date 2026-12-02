@@ -131,3 +131,12 @@ def test_inmemory_mode():
     assert not ok('r')
     assert not ok('rt')
     assert not ok('rb')
+
+def test_read_with_encoding():
+    """Test passing optional encoding"""
+    with TextFileReader(
+            'tests/data/file_ISO-8859-1.txt',
+            encoding='iso-8859-1'
+        ) as f:
+        content = f.read()
+    assert content == '# -*- coding: iso-8859-1 -*-\nü, ö\n'
