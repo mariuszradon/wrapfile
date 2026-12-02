@@ -140,3 +140,13 @@ def test_read_with_encoding():
         ) as f:
         content = f.read()
     assert content == '# -*- coding: iso-8859-1 -*-\nü, ö\n'
+
+def test_encoding_ignored():
+    """Test passing encoding when wrapping file object"""
+    with open('tests/data/file_ISO-8859-1.txt', 'r',
+            encoding='iso-8859-1') as f:
+        with TextFileReader(f, encoding='utf-8') as t:
+            content = t.read()
+    assert content == '# -*- coding: iso-8859-1 -*-\nü, ö\n'
+
+        
